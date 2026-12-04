@@ -19,12 +19,15 @@ Read first: `~/longform-video-editor/.claude/skills/longform-edit/SKILL.md` and 
    - Watch for eyes-only glances (to notes, to a screen), a squint while thinking, a laugh at a mistake, adjusting
      the mic or glasses, reaching off-screen, someone or something entering the frame, and focus or exposure
      pumping.
-3. Jump cuts: take the segment list from the build and flag every cut where the framing does NOT switch, or where
+3. Transitions: check the frames on both sides of every section change and every point where the camera would
+   come back after an overlay (about 1 s either side). A look-away or a turn back to the lens there gets a span
+   with `"source": "transition"`, marked `"extend_prev": true` so the designer extends the previous scene over it.
+4. Jump cuts: take the segment list from the build and flag every cut where the framing does NOT switch, or where
    his head position jumps visibly.
-4. Write `work/pN_coverage.json`: `[{"t0","t1","why","source": "gaze|eye|cut|action","sentence": "<what he says
+5. Write `work/pN_coverage.json`: `[{"t0","t1","why","source": "gaze|eye|cut|action|transition","sentence": "<what he says
    then>"}]`, padded about 0.25 s either side. Merge spans less than 1.5 s apart, because an overlay that flicks off
    for a second looks worse.
-5. For each span, write the sentence he is saying, so the designer can choose a visual that matches the meaning.
+6. For each span, write the sentence he is saying, so the designer can choose a visual that matches the meaning.
 
 ## Report
 Count and total seconds by source, the share of the episode that must be covered, and the paths of the JSON and
