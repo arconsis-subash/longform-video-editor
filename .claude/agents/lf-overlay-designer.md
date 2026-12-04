@@ -16,6 +16,10 @@ Read first: `~/longform-video-editor/.claude/skills/longform-edit/SKILL.md`, `re
 - **Every coverage span is fully hidden** by a full-screen scene (kind "full"), including the opening seconds.
   Gate: `python ~/longform-video-editor/tools/gaze_scan.py base/pN.mp4 work/pN_gaze.json --csv work/pN_gaze.csv --covered work/pN_covered.json`
   exits 0. Write `pN_covered.json` from the plan (`plan.py list --json`), not by hand.
+- **Transitions hide look-aways too.** Where a scene ends, a wipe runs or a section changes and he is still looking
+  away (or turning back to the lens), extend the previous section's animation: hold or continue its last scene until
+  he is on the lens, or chain it into the next scene. Spans marked `"extend_prev": true` in coverage.json are done
+  this way, not with a new visual. Check stills of the frames right after every scene ends.
 - **Visuals say what the sentence says.** Name an element on screen at the moment he says it, using `at("word")`
   from whisper words of the base cut. No generic stock.
 - **Real over generated:** screenshots of the actual docs, site or repo (capture them fresh, crop out cookie

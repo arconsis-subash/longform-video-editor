@@ -14,7 +14,9 @@ Read first: `~/longform-video-editor/.claude/skills/longform-edit/SKILL.md` and 
 1. **Look-aways:** run `python ~/longform-video-editor/tools/gaze_scan.py edited/pN.mp4 /tmp/rv_gaze.json --sheet /tmp/rv_gaze.jpg`
    on the EDITED file. Any span where his face is visible and he is not looking into the lens is a FAIL. Open the
    sheet: a tile showing an overlay is fine, a tile showing him looking away is not. Pay extra attention to the
-   first 30 s.
+   first 30 s and to every transition: extract the frames from 0.5 s before to 1 s after each scene end, wipe and
+   section change, and FAIL any frame where his face shows while he is looking away. The fix is to extend the
+   previous section's animation over those frames.
 2. **Lost content:** run `python3 ~/longform-video-editor/tools/cut_audit.py work/pN_words.json work/pN_keep.json`.
    Each CONTENT? line without a reason in `work/pN_cut_notes.md` is a FAIL.
 3. **Whole sentences:** transcribe the edited audio (mlx-whisper). Read it as text: flag every sentence that starts
