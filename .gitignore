@@ -1,0 +1,10 @@
+projects/
+.venv/
+tools/gaze/facepose
+*.mp4
+*.mov
+*.MOV
+*.m4a
+*.wav
+__pycache__/
+tools/segment/personmask
