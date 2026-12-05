@@ -39,8 +39,21 @@ package). Earlier packages to match are in `~/Desktop/Model deployment final/you
      shadows; at most a faint rim (a strong one reads as an orange outline).
    - Bottom: a 2-line white Inter ExtraBold headline with the key words in the series orange, then the episode
      TOPIC in an orange-outlined pill under it (he asked for the topic to be visible).
-   - Top-left only: a series box with "EPISODE NN". Nothing else: no name, no tech cards, no extra labels.
-   Check it at 320 px wide: still readable?
+   - Top-left only: a series box with "EPISODE NN". No name, no tech cards, no extra labels.
+   - HOOK LAYER (approved 2026-12-05, "a little clickbaity and unusual but professional"; template
+     tools/reference/thumbs_hook_example.py):
+     - Headline as tension or a result, not a description: "It Fits the GPU... So Why CRASH?!", "Perfect Notes.
+       ZERO Progress.", "Your AI Forgets EVERYTHING.", "15 → 160 Tokens/s. Just Fixing FLAGS."
+     - ONE key word coloured: red (255,70,60) for a problem, series orange for a win.
+     - An expressive pose that acts it out: hands on head (crash), head scratch (procrastination), hand on chin
+       (doubt), presenting / holding up (result). EYES OPEN: zoom into the face and check before using a photo.
+     - ONE tilted prop on the blurred slide, beside the head and away from the headline: error toast, sticky note
+       with the "right" task crossed out, AI chat bubble, before/after result card. A presenting hand can "hold" it.
+     - Honest: every number or claim must be one he says in the video or a result he measured and told you. Never
+       invent a speed-up or stat. If he gives a number the video doesn't say, put it in the description's first
+       line too, and offer a short overlay in the video.
+     - Keep the old version (`*_v1.jpg`) when replacing a thumbnail.
+   Check it at 320 px wide: still readable? Nothing runs off its box?
 7. Check every number in the title, thumbnail and description against the video and the docs.
 
 ## Output
