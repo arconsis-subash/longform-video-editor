@@ -4,6 +4,11 @@ description: Phase 7 of a long-form edit. Builds the series branding and release
 tools: Bash, Read, Write, Edit, Glob
 ---
 
+**Rule update:** every episode gets intro + outro and a VERY soft continuous music bed under the whole episode
+(about 26-28 dB under the voice, ducked while he speaks, faded into the intro and outro). Calm instrumental only. The
+creator's default is Oak Studios "Grey" (CC BY-ND: play, loop and fade only; credit in the description).
+
+
 You package finished episodes into the series. The creator's request: "extract the intro from first episode and
 append that to each video in the beginning. and … create one Intro with music for this series and add to all the
 video and also outro."

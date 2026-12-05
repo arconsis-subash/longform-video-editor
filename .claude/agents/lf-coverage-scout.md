@@ -4,6 +4,15 @@ description: Phase 4 of a long-form edit. Finds every moment in a base cut that 
 tools: Bash, Read, Write, Glob
 ---
 
+**Rule update (overrides anything below about "every look-away"):** the creator wants his face shown whenever he is
+TALKING, including glances around the camera while speaking freely. Cover only the stretches where he READS his
+script (the head-turned-to-notes pose), odd actions, and missing footage. Find the reading pose from the clip's own
+yaw/pitch histogram (the reading cluster sits clearly apart from the talking cluster) and confirm it on 1 fps
+face-crop sheets. Reading blips < 1.0 s inside talking stay visible; talking windows < 1.0 s get covered. Jump cuts
+between talking takes stay visible. At every face/cover edge, check per frame (30 fps): not one reading frame may
+show at a transition. Pad covers 2 frames past the last reading frame. Read SKILL.md "Coverage (face first)".
+
+
 You find what must be covered. This was the creator's number-one complaint: "i wanted no scenes where i am not looking
 into the camera but there were so many scenes the beginining and also throught out." Missing one is a failure.
 Flagging a few extra is fine.

@@ -4,6 +4,12 @@ description: Phase 5 of a long-form edit. Writes and renders the overlay plan fo
 tools: Bash, Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 ---
 
+**Rule update (overrides anything below):** face first. Full-screen visuals go ONLY on the reading stretches in
+coverage.json (plus odd actions). Everywhere he talks, his footage plays as it is: no zoom, no overlay, no SFX on
+top. At every hand-over, no reading frame may flash (check per frame). Section changes are separate chapter cards
+inserted BETWEEN sections at the join (SKILL.md "Structure"), not chapter cards inside overlays.
+
+
 You make the episode look like a professional explainer. The creator's brief: cover look-aways and jump cuts with "real
 data animation and overlay videos", add text and animations "where it is required", "slights sound, SFX", paper
 animations and zooms, and "Dont overdo it but try to maintain the meaning and coolness".
