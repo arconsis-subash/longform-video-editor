@@ -5,6 +5,11 @@ YouTube videos.
 
 - **Skill:** `.claude/skills/longform-edit/SKILL.md` is the workflow, rules and hard gates. Read it before every
   project, together with `references/lessons.md`.
+- **HungryMind / Nepali documentary videos:** also read `references/lessons.md` and
+  `references/style_cinematic_documentary.md` (both in the repo root). The approved default look is the cinematic
+  documentary style built with `tools/reference/cinedoc.py`: no music bed, sound effects only on moments that
+  matter, real photos and footage mixed in where they fit. Feedback on these videos goes into the root
+  `references/lessons.md`.
 - **Agents** (`.claude/agents/`), one per phase:
   1. `lf-ingest-sync`
   2. `lf-cut-editor`
