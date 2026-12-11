@@ -144,7 +144,8 @@ Final files for the creator go to `~/Desktop/<Series> final/` in the same sub-fo
 ## Lessons
 Read `references/lessons.md` before every project and add to it after every piece of feedback.
 
-For the creator's Nepali documentary videos (HungryMind) the repo root has a second set: `references/lessons.md`
-(cut, cover and publishing rules for that channel, reels, captions, replacing a video) and
-`references/style_cinematic_documentary.md` (the approved look, kit `tools/reference/cinedoc.py`). Read both before
-such a project; they override the overlay, SFX and music defaults above where they differ.
+For the creator's Nepali documentary videos (HungryMind) use the `cinedoc-edit` skill
+(`.claude/skills/cinedoc-edit/SKILL.md`) instead of the phases above: he cuts those himself, and the look, sound
+and publishing rules differ. Its lessons are in the repo root: `references/lessons.md` and
+`references/style_cinematic_documentary.md` (kit `tools/reference/cinedoc.py`, example
+`tools/reference/cinedoc_example/`).

@@ -78,3 +78,24 @@ His words on the finished 12-minute rework ("perfekt. Thats a great work. just s
   and cards. Only where the picture shows what the sentence says; credit the source on screen and prefer
   free-to-use material (Wikimedia, official sites, press photos used briefly with credit). Downloading still needs
   his OK per batch.
+
+## Facebook page (2026-12-10)
+- He asked to put the full video on Facebook too and agreed to do it through his Chrome. His Chrome is signed in and
+  can manage the Hungry Mind page (facebook.com/hungreeMind, "Switch Now" to act as the page). There is no Facebook
+  API sign-in on this machine, and the built-in browser cannot attach files at all.
+- The Chrome extension's file attach is limited to 10 MB per call, so a long video cannot be attached by me: he has
+  to drop the file in himself. Have the 1080p H.264 copy and the post text ready
+  (`~/Desktop/<Series> final/…-1080p.mp4`, `youtube/facebook/post_full_video.txt`). Reels fit only if re-encoded
+  under 10 MB. Check this limit before offering to upload through Chrome.
+
+## Knowledge lives in skill and agent files, not in chats (2026-12-11)
+- He asked: "do u have skill file for video editing or the agents for this? because soon we need to move the
+  account and all teh chats will be gone so it makes sense to have th skills for agents we created".
+- What was missing that day: the whole Nepali documentary, reel and upload workflow existed only in a chat and in
+  `projects/` (not in git); `explainer-edit` lived only in `~/.claude/skills`; the `~/.claude` links to this repo
+  were broken after the repo moved to `~/Documents/Personal/`.
+- Now: skill `cinedoc-edit`, agents `lf-cinedoc-designer`, `lf-reel-maker`, `lf-publisher`, the working code in
+  `tools/reference/cinedoc_example/`, `explainer-edit` inside this repo, and `~/longform-video-editor` is a link to
+  the repo so the old paths work.
+- From now on: when a session builds or learns something a later one needs, write it into the skill, the agent or
+  this file in the same turn, and copy reusable scripts out of `projects/`. Do not leave it for the end.

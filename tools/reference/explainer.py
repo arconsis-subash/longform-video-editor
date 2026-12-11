@@ -528,13 +528,27 @@ def mix_sfx(events, total, gain_db=-17):
 
 def zoom_amount(zooms, t):
     """zooms: [(t0, t1, z)] smooth push-in to z and back out at the end."""
-    z = 1.0
-    for t0, t1, zz in zooms:
-        if t0 <= t <= t1:
-            ramp = min(1.0, (t - t0) / 0.6, (t1 - t) / 0.4) if (t1 - t0) > 1.2 else 1.0
-            ramp = ease_in_out(clamp(ramp))
-            z = max(z, 1 + (zz - 1) * ramp)
-    return z
+    return zoom_params(zooms, t)[0]
+
+
+def zoom_params(zooms, t):
+    """(z, cx, cy) at time t. A zoom is (t0, t1, z) - a smooth push-in and out - or (t0, t1, z, cx, cy, "hold"):
+    a framing crop that holds z from the first frame (cut in, no ramp) with a slow 3 % drift, centred on (cx, cy)."""
+    z, cx, cy = 1.0, 0.5, 0.40
+    for zm in zooms:
+        t0, t1, zz = zm[:3]
+        if not (t0 <= t <= t1):
+            continue
+        if len(zm) >= 6 and zm[5] == "hold":
+            zh = zz * (1 + 0.03 * ease_in_out(clamp((t - t0) / max(t1 - t0, 0.1))))
+            if zh > z:
+                z, cx, cy = zh, zm[3], zm[4]
+            continue
+        ramp = min(1.0, (t - t0) / 0.6, (t1 - t) / 0.4) if (t1 - t0) > 1.2 else 1.0
+        zr = 1 + (zz - 1) * ease_in_out(clamp(ramp))
+        if zr > z:
+            z, cx, cy = zr, (zm[3] if len(zm) > 3 else 0.5), (zm[4] if len(zm) > 4 else 0.40)
+    return z, cx, cy
 
 
 def zoom_frame(fr, z, cx=0.5, cy=0.40):
@@ -543,7 +557,7 @@ def zoom_frame(fr, z, cx=0.5, cy=0.40):
     cw, ch = W / z, H / z
     x0 = clamp(cx * W - cw / 2, 0, W - cw)
     y0 = clamp(cy * H - ch / 2, 0, H - ch)
-    return fr.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+    return fr.resize((W, H), Image.BICUBIC if z > 1.3 else Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
 
 
 # ---------- remap (when the base cut changes after a plan was written) ----------
@@ -615,7 +629,12 @@ def run(src, out, scenes, zooms, events, start=0.0, end=None, preview_scale=1.0,
         if not act and zoom_amount(zooms, t) <= 1.0005:
             frame = base
         else:
-            base = zoom_frame(base, zoom_amount(zooms, t))
+            base = zoom_frame(base, *zoom_params(zooms, t))
+            blurred = [sc for sc in act if getattr(sc, "blur", 0)]
+            if blurred:    # speaker blurred behind an overlay beat (definition cards, paper stacks, logo walls)
+                ramp = min(clamp((t - sc.t0) / 0.2) * clamp((sc.t1 - t) / 0.2) for sc in blurred)
+                if ramp > 0:
+                    base = base.filter(ImageFilter.GaussianBlur(s(max(sc.blur for sc in blurred)) * ramp))
             frame = base.convert("RGBA")
             for sc in sorted(act, key=lambda c: c.kind != "full"):
                 lt, dur = t - sc.t0, sc.t1 - sc.t0

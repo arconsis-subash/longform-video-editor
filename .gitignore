@@ -8,3 +8,5 @@ tools/gaze/facepose
 *.wav
 __pycache__/
 tools/segment/personmask
+tools/matte/personmatte
+.DS_Store

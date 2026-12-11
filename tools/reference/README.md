@@ -14,6 +14,8 @@ each file. Copy a script into the new project's work folder, then change those c
 | spoken_intro.py | re-renders episode 1's spoken intro with an episode label |
 | assemble.py | intro + spoken intro + episode + outro + music bed → release file |
 | thumbs_example.py, thumb_frame_example.py | bold + minimal YouTube thumbnails on a chosen face frame |
+| cinedoc.py | graphics and sound kit of the cinematic documentary look (HungryMind Nepali videos) |
+| cinedoc_example/ | the whole land-price video in that look: engine, sections, a reel, thumbnails, uploaders, captions (own README) |
 
 Scripts import `explainer` from their parent folder (`sys.path.insert(0, parent.parent)`). Keep that layout, or fix
 the import. Fonts: Inter (Black/Bold/Medium) in `~/Library/Fonts`.
